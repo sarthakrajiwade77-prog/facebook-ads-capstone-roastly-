@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roastly — Coffee, Subscribed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#241510;
+    --roast:#3C2417;
+    --cream:#F4E9D8;
+    --paper:#FBF4E8;
+    --amber:#C97A3B;
+    --amber-bright:#E2954F;
+    --cherry:#7A6A3F;
+    --line: rgba(244,233,216,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--espresso);
+    color:var(--cream);
+    font-family:'Sora',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber-bright);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--amber-bright);display:inline-block;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(36,21,16,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .logo{font-family:'Fraunces',serif;font-weight:700;font-size:22px;letter-spacing:-0.02em;}
+  .logo span{color:var(--amber-bright);}
+  .navlinks{display:flex;gap:32px;font-size:14px;color:rgba(244,233,216,0.75);}
+  .navlinks a{text-decoration:none;transition:color .2s;}
+  .navlinks a:hover{color:var(--cream);}
+  .nav-cta{
+    background:var(--amber);color:var(--espresso);font-weight:600;font-size:14px;
+    padding:10px 20px;border-radius:100px;text-decoration:none;
+    transition:background .2s, transform .2s;
+  }
+  .nav-cta:hover{background:var(--amber-bright);transform:translateY(-1px);}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:96px 0 80px;
+    overflow:hidden;
+  }
+  .hero-grain{
+    position:absolute;inset:0;
+    background-image:radial-gradient(circle at 15% 20%, rgba(201,122,59,0.18), transparent 45%),
+                      radial-gradient(circle at 85% 0%, rgba(122,106,63,0.16), transparent 40%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;}
+  .hero h1{
+    font-size:clamp(40px, 5.6vw, 68px);
+    line-height:1.03;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{font-style:italic;color:var(--amber-bright);font-weight:500;}
+  .hero p.lead{
+    font-size:18px;color:rgba(244,233,216,0.78);max-width:460px;margin-bottom:32px;
+  }
+  .hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .btn-primary{
+    background:var(--amber-bright);color:var(--espresso);font-weight:700;font-size:15px;
+    padding:15px 28px;border-radius:100px;border:none;cursor:pointer;
+    text-decoration:none;display:inline-block;
+    transition:transform .2s, box-shadow .2s;
+    box-shadow:0 0 0 0 rgba(226,149,79,0.5);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(226,149,79,0.35);}
+  .btn-ghost{
+    color:var(--cream);font-size:15px;font-weight:600;text-decoration:none;
+    padding:15px 6px;border-bottom:1px solid var(--line);
+  }
+
+  /* ROAST DIAL — signature element */
+  .dial-card{
+    background:var(--roast);border:1px solid var(--line);border-radius:20px;
+    padding:32px;position:relative;
+  }
+  .dial-card .eyebrow{margin-bottom:18px;}
+  .dial{
+    position:relative;width:100%;aspect-ratio:1/1;max-width:260px;margin:0 auto;
+  }
+  .dial svg{width:100%;height:100%;}
+  .dial-label{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    text-align:center;
+  }
+  .dial-label .num{font-family:'Fraunces',serif;font-size:38px;font-weight:600;color:var(--amber-bright);}
+  .dial-label .txt{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(244,233,216,0.6);}
+  .dial-caption{text-align:center;font-size:13px;color:rgba(244,233,216,0.55);margin-top:16px;}
+
+  /* STRIP */
+  .strip{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--roast);
+  }
+  .strip .wrap{display:flex;justify-content:space-between;padding:22px 28px;flex-wrap:wrap;gap:14px;}
+  .strip .stat{font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(244,233,216,0.65);}
+  .strip .stat b{color:var(--amber-bright);font-weight:600;}
+
+  section{padding:88px 0;}
+  .section-head{max-width:560px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px);margin-top:14px;}
+  .section-head p{color:rgba(244,233,216,0.7);margin-top:14px;font-size:16px;}
+
+  /* HOW IT WORKS — roast curve timeline */
+  .curve-wrap{position:relative;padding-top:20px;}
+  .curve-line{
+    position:absolute;top:56px;left:0;right:0;height:2px;
+    background:linear-gradient(90deg, var(--cherry), var(--amber) 50%, var(--amber-bright));
+    opacity:0.4;
+  }
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;}
+  .step{position:relative;padding-top:56px;}
+  .step-dot{
+    position:absolute;top:48px;left:0;width:16px;height:16px;border-radius:50%;
+    background:var(--espresso);border:2px solid var(--amber-bright);
+  }
+  .step .temp{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber-bright);margin-bottom:8px;}
+  .step h3{font-size:19px;margin-bottom:8px;}
+  .step p{font-size:14px;color:rgba(244,233,216,0.65);}
+
+  /* PLANS */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .plan{
+    background:var(--roast);border:1px solid var(--line);border-radius:18px;padding:30px;
+    display:flex;flex-direction:column;transition:transform .25s, border-color .25s;
+  }
+  .plan:hover{transform:translateY(-6px);border-color:var(--amber);}
+  .plan.featured{border-color:var(--amber-bright);background:linear-gradient(180deg, rgba(226,149,79,0.09), var(--roast) 40%);}
+  .plan-name{font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin-bottom:6px;}
+  .plan-desc{font-size:13px;color:rgba(244,233,216,0.6);margin-bottom:20px;min-height:36px;}
+  .plan-price{font-family:'JetBrains Mono',monospace;font-size:32px;color:var(--amber-bright);margin-bottom:4px;}
+  .plan-price span{font-size:13px;color:rgba(244,233,216,0.5);}
+  .plan ul{list-style:none;margin:22px 0;flex-grow:1;}
+  .plan li{font-size:14px;padding:8px 0;border-top:1px solid var(--line);color:rgba(244,233,216,0.78);}
+  .plan li:first-child{border-top:none;}
+  .plan-btn{
+    text-align:center;padding:13px;border-radius:100px;text-decoration:none;font-weight:600;font-size:14px;
+    border:1px solid var(--amber);color:var(--cream);
+  }
+  .plan.featured .plan-btn{background:var(--amber-bright);color:var(--espresso);border:none;}
+
+  /* TASTE PROFILE QUIZ WIDGET */
+  .quiz-card{
+    background:var(--roast);border:1px solid var(--line);border-radius:20px;
+    padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  }
+  .quiz-options{display:flex;flex-direction:column;gap:10px;}
+  .quiz-opt{
+    background:rgba(244,233,216,0.04);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;font-size:14px;cursor:pointer;transition:all .2s;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .quiz-opt:hover{border-color:var(--amber);background:rgba(226,149,79,0.06);}
+  .quiz-opt.active{border-color:var(--amber-bright);background:rgba(226,149,79,0.12);}
+  .quiz-result{text-align:center;}
+  .quiz-result .num{font-family:'Fraunces',serif;font-size:20px;color:rgba(244,233,216,0.4);}
+  .roast-name{font-family:'Fraunces',serif;font-size:34px;font-weight:600;color:var(--amber-bright);margin:10px 0;transition:opacity .25s;}
+  .roast-desc{font-size:14px;color:rgba(244,233,216,0.65);max-width:280px;margin:0 auto;}
+
+  /* FORM */
+  .signup{
+    background:linear-gradient(180deg, var(--roast), var(--espresso));
+    border-top:1px solid var(--line);
+  }
+  .signup-inner{max-width:560px;margin:0 auto;text-align:center;}
+  .signup h2{font-size:clamp(28px,4vw,44px);margin:16px 0 14px;}
+  .signup p{color:rgba(244,233,216,0.7);margin-bottom:32px;}
+  .signup-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+  .signup-form input{
+    flex:1;min-width:220px;background:var(--espresso);border:1px solid var(--line);
+    border-radius:100px;padding:15px 22px;color:var(--cream);font-size:15px;font-family:'Sora',sans-serif;
+  }
+  .signup-form input:focus{outline:none;border-color:var(--amber-bright);}
+  .signup-form input::placeholder{color:rgba(244,233,216,0.35);}
+  .signup-note{font-size:12px;color:rgba(244,233,216,0.4);margin-top:16px;font-family:'JetBrains Mono',monospace;}
+  .form-success{display:none;color:var(--amber-bright);font-weight:600;font-family:'JetBrains Mono',monospace;font-size:14px;}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  footer p{font-size:13px;color:rgba(244,233,216,0.45);}
+  footer .foot-links{display:flex;gap:20px;font-size:13px;color:rgba(244,233,216,0.5);}
+  footer a{text-decoration:none;}
+  footer a:hover{color:var(--amber-bright);}
+
+  @media (max-width: 860px){
+    .hero-inner{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .steps{grid-template-columns:1fr 1fr;row-gap:36px;}
+    .curve-line{display:none;}
+    .plans{grid-template-columns:1fr;}
+    .quiz-card{grid-template-columns:1fr;padding:26px;}
+    .strip .wrap{flex-direction:column;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">roast<span>ly</span></div>
+    <div class="navlinks">
+      <a href="#how">How it works</a>
+      <a href="#plans">Plans</a>
+      <a href="#quiz">Find your roast</a>
+      <a href="#signup">Sign up</a>
+    </div>
+    <a href="#signup" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grain"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Coffee subscription, done right</div>
+      <h1>Your next bag<br>is already <em>roasting.</em></h1>
+      <p class="lead">Roastly ships freshly roasted, single-origin coffee on your schedule — chosen for your taste, not a generic bestseller list. Skip, swap, or cancel anytime.</p>
+      <div class="hero-cta-row">
+        <a href="#signup" class="btn-primary">Start your subscription</a>
+        <a href="#quiz" class="btn-ghost">Find your roast →</a>
+      </div>
+    </div>
+    <div class="dial-card">
+      <div class="eyebrow">Roast tracker</div>
+      <div class="dial">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(244,233,216,0.08)" stroke-width="12"/>
+          <circle id="dialProgress" cx="100" cy="100" r="86" fill="none" stroke="#E2954F" stroke-width="12"
+            stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="540"
+            transform="rotate(-90 100 100)"/>
+        </svg>
+        <div class="dial-label">
+          <div class="num" id="dialPct">0%</div>
+          <div class="txt">roasted</div>
+        </div>
+      </div>
+      <div class="dial-caption">Ethiopia Yirgacheffe · Batch #142 · arriving Thu</div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><b>4,300+</b> subscribers</div>
+    <div class="stat"><b>18</b> single-origin lots sourced this year</div>
+    <div class="stat"><b>48hr</b> roast-to-doorstep</div>
+    <div class="stat"><b>4.9/5</b> average rating</div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>From green bean to your cup, on a curve.</h2>
+      <p>Every batch follows a real roast curve — we just mapped your subscription onto it.</p>
+    </div>
+    <div class="curve-wrap">
+      <div class="curve-line"></div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="temp">STEP 01</div>
+          <h3>Pick your profile</h3>
+          <p>Answer three questions about how you actually drink coffee. Takes 40 seconds.</p>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="temp">STEP 02</div>
+          <h3>We roast to order</h3>
+          <p>No warehouse stock. Beans are roasted after you subscribe, not before.</p>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="temp">STEP 03</div>
+          <h3>It ships within 48hrs</h3>
+          <p>Peak freshness window. You'll know your batch number and roast date.</p>
+        </div>
+        <div class="step">
+          <div class="step-dot"></div>
+          <div class="temp">STEP 04</div>
+          <h3>You tune it from there</h3>
+          <p>Rate each bag. Roastly adjusts origin, roast level, and grind automatically.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Find your roast</div>
+      <h2>Tell us how you drink it.</h2>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-options" id="quizOptions">
+        <div class="quiz-opt active" data-roast="Bright &amp; Light" data-desc="Floral, fruit-forward beans roasted light to preserve acidity. Think Ethiopia and Kenya.">Black, no sugar, first thing in the morning</div>
+        <div class="quiz-opt" data-roast="Balanced Medium" data-desc="Rounded body with cocoa and caramel notes. Works with or without milk.">With oat milk, somewhere between a treat and a habit</div>
+        <div class="quiz-opt" data-roast="Bold &amp; Dark" data-desc="Deep, low-acid, chocolatey beans built for espresso and cold brew.">In a latte, and it needs to actually taste like coffee</div>
+        <div class="quiz-opt" data-roast="Cold Brew Blend" data-desc="A coarse-ground blend engineered for 18-hour steeps and zero bitterness.">Iced, always, regardless of season</div>
+      </div>
+      <div class="quiz-result">
+        <div class="num">Your match</div>
+        <div class="roast-name" id="roastName">Bright &amp; Light</div>
+        <div class="roast-desc" id="roastDesc">Floral, fruit-forward beans roasted light to preserve acidity. Think Ethiopia and Kenya.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Plans</div>
+      <h2>Simple pricing. Cancel whenever.</h2>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">Drip</div>
+        <div class="plan-desc">For the every-morning-without-fail drinker.</div>
+        <div class="plan-price">$14<span>/bag, monthly</span></div>
+        <ul>
+          <li>1 × 340g bag / month</li>
+          <li>Single origin, your profile</li>
+          <li>Skip or pause anytime</li>
+        </ul>
+        <a href="#signup" class="plan-btn">Choose Drip</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name">Pour Over</div>
+        <div class="plan-desc">The one most subscribers land on.</div>
+        <div class="plan-price">$25<span>/2 bags, biweekly</span></div>
+        <ul>
+          <li>2 × 340g bags / 2 weeks</li>
+          <li>Rotating origins</li>
+          <li>Priority roast slots</li>
+          <li>Free grind customization</li>
+        </ul>
+        <a href="#signup" class="plan-btn">Choose Pour Over</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Full Pot</div>
+        <div class="plan-desc">For households and small offices.</div>
+        <div class="plan-price">$42<span>/4 bags, weekly</span></div>
+        <ul>
+          <li>4 × 340g bags / week</li>
+          <li>Team tasting notes included</li>
+          <li>Dedicated roast day</li>
+        </ul>
+        <a href="#signup" class="plan-btn">Choose Full Pot</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap signup-inner">
+    <div class="eyebrow" style="justify-content:center;">Get started</div>
+    <h2>First bag ships this week.</h2>
+    <p>Drop your email — no card required to see your roast match.</p>
+    <form class="signup-form" id="signupForm">
+      <input type="email" id="emailInput" placeholder="you@email.com" required>
+      <button type="submit" class="btn-primary">Notify me</button>
+    </form>
+    <div class="form-success" id="formSuccess">✓ You're on the list — check your inbox for your roast match.</div>
+    <div class="signup-note">NO SPAM · UNSUBSCRIBE ANYTIME · THIS IS A DEMO FORM</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Roastly — a fictional brand built for a Facebook Ads capstone project.</p>
+    <div class="foot-links">
+      <a href="#how">How it works</a>
+      <a href="#plans">Plans</a>
+      <a href="#signup">Sign up</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Roast dial animation
+  const dialProgress = document.getElementById('dialProgress');
+  const dialPct = document.getElementById('dialPct');
+  let pct = 0;
+  const circumference = 540;
+  function animateDial(){
+    pct += 1;
+    if(pct > 87) pct = 0;
+    const offset = circumference - (pct/100)*circumference;
+    dialProgress.style.strokeDashoffset = offset;
+    dialPct.textContent = pct + '%';
+  }
+  setInterval(animateDial, 90);
+
+  // Taste quiz interactivity
+  const opts = document.querySelectorAll('.quiz-opt');
+  const roastName = document.getElementById('roastName');
+  const roastDesc = document.getElementById('roastDesc');
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      opts.forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      roastName.style.opacity = 0;
+      setTimeout(() => {
+        roastName.innerHTML = opt.dataset.roast;
+        roastDesc.textContent = opt.dataset.desc;
+        roastName.style.opacity = 1;
+      }, 150);
+    });
+  });
+
+  // Signup form (demo — no backend)
+  const form = document.getElementById('signupForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.style.display = 'none';
+    success.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
